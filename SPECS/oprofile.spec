@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 2%{?dist}
+Release: 4%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -162,6 +162,12 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.9-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.9.9-3
+- Mass rebuild 2013-12-27
+
 * Tue Aug 06 2013 Will Cohen <wcohen@redhat.com> - 0.9.9-2
 - rhbz993994 Eliminate versioned doc pages.
 
