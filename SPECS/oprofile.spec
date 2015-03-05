@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 4%{?dist}
+Release: 7%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -12,6 +12,16 @@ Requires(pre): shadow-utils
 Requires(postun): shadow-utils
 Patch10: oprofile-0.4-guess2.patch
 Patch83: oprofile-0.9.7-xen.patch
+Patch303: oprofile-num_symbolic.patch
+Patch304: oprofile-xml.patch
+Patch305: oprofile-rhbz1121205.patch
+Patch400: oprofile-haswell.patch
+Patch401: oprofile-silvermont.patch
+Patch402: oprofile-broadwell.patch
+Patch500: oprofile-aarch64.patch
+Patch600: oprofile-power8.patch
+Patch601: oprofile-ppc64le.patch
+Patch602: oprofile-ppc64-equivalent.patch
 
 URL: http://oprofile.sf.net
 
@@ -76,6 +86,16 @@ agent library.
 %setup -q -n %{name}-%{version}
 %patch10 -p1 -b .guess2
 %patch83 -p1 -b .xen
+%patch303 -p1 -b .num_symbolic
+%patch304 -p1 -b .xml
+%patch305 -p1 -b .xml
+%patch400 -p1 -b .haswell
+%patch401 -p1 -b .silvermont
+%patch402 -p1 -b .broadwell
+%patch500 -p1 -b .aarch64
+%patch600 -p1 -b .power8
+%patch601 -p1 -b .ppc64le
+%patch602 -p1
 
 ./autogen.sh
 
@@ -162,6 +182,20 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Wed Oct 1 2014 Will Cohen <wcohen@redhat.com> - 0.9.9-7
+- Correct identification power8le. rhbz1148525
+
+* Wed Sep 17 2014 Will Cohen <wcohen@redhat.com> - 0.9.9-6
+- Update support for Intel Silvermont (Avoton).
+- Enable configure for ppc64le.
+
+* Mon Aug 18 2014 Will Cohen <wcohen@redhat.com> - 0.9.9-5
+- Update Intel Haswell events.
+- Add support for Intel Silvermont (Avoton).
+- Add support for Intel Broadwell.
+- Add support for aarch64.
+- Update IBM power8 events.
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.9-4
 - Mass rebuild 2014-01-24
 
