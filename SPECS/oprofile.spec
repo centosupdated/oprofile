@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 7%{?dist}
+Release: 16%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -18,10 +18,21 @@ Patch305: oprofile-rhbz1121205.patch
 Patch400: oprofile-haswell.patch
 Patch401: oprofile-silvermont.patch
 Patch402: oprofile-broadwell.patch
+Patch403: oprofile-intelcpuid.patch
 Patch500: oprofile-aarch64.patch
 Patch600: oprofile-power8.patch
 Patch601: oprofile-ppc64le.patch
 Patch602: oprofile-ppc64-equivalent.patch
+Patch700: oprofile-hugepage.patch
+Patch800: oprofile-defaultmask.patch
+Patch801: oprofile-extramask.patch
+Patch802: oprofile-maskarray.patch
+Patch803: oprofile-env.patch
+Patch804: oprofile-coverity.patch
+Patch900: oprofile-ppc64jvm.patch
+Patch1000: oprofile-skylake.patch
+Patch1001: oprofile-remap.patch
+Patch1002: oprofile-xml2.patch
 
 URL: http://oprofile.sf.net
 
@@ -92,10 +103,21 @@ agent library.
 %patch400 -p1 -b .haswell
 %patch401 -p1 -b .silvermont
 %patch402 -p1 -b .broadwell
+%patch403 -p1
 %patch500 -p1 -b .aarch64
 %patch600 -p1 -b .power8
 %patch601 -p1 -b .ppc64le
 %patch602 -p1
+%patch700 -p1
+%patch800 -p1
+%patch801 -p1
+%patch802 -p1
+%patch803 -p1
+%patch804 -p1
+%patch900 -p1
+%patch1000 -p1
+%patch1001 -p1
+%patch1002 -p1
 
 ./autogen.sh
 
@@ -182,6 +204,28 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Tue Aug 25 2015 William Cohen <wcohen@redhat.com> - 0.9.9-16
+- Improved handling of remapped anonymous regions
+- Correct XML generation.
+
+* Wed Jul 8 2015 William Cohen <wcohen@redhat.com> - 0.9.9-15
+- Add support for Intel skylake processors.
+
+* Fri Jun 26 2015 William Cohen <wcohen@redhat.com> - 0.9.9-14
+- Recognize Intel Broadwell-DE.
+
+* Fri Jun 5 2015 William Cohen <wcohen@redhat.com> - 0.9.9-13
+- Further fix to allow operf to record information for Java anon_huges.
+
+* Fri Jun 5 2015 William Cohen <wcohen@redhat.com> - 0.9.9-12
+- Eliminate some coverity warnings.
+
+* Tue Apr 7 2015 William Cohen <wcohen@redhat.com> - 0.9.9-11
+- Avoid setting POSIXLY_CORRECT for the children tasks of operf and ocount.
+- Fix handling of default unit masks longer than 11 char.
+- Fix extra and default unitmasks selection.
+- Allow operf to record information for Java anon_huges.
+
 * Wed Oct 1 2014 Will Cohen <wcohen@redhat.com> - 0.9.9-7
 - Correct identification power8le. rhbz1148525
 
