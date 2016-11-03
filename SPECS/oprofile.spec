@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 16%{?dist}
+Release: 20%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -33,6 +33,11 @@ Patch900: oprofile-ppc64jvm.patch
 Patch1000: oprofile-skylake.patch
 Patch1001: oprofile-remap.patch
 Patch1002: oprofile-xml2.patch
+Patch1003: oprofile-goldmont.patch
+Patch1004: oprofile-bz1335145.patch
+Patch1005: oprofile-bz1264443.patch
+Patch1006: oprofile-captest.patch
+Patch1007: oprofile-order.patch
 
 URL: http://oprofile.sf.net
 
@@ -118,6 +123,11 @@ agent library.
 %patch1000 -p1
 %patch1001 -p1
 %patch1002 -p1
+%patch1003 -p1
+%patch1004 -p1
+%patch1005 -p1 -b .archive
+%patch1006 -p1 -b .captest
+%patch1007 -p1 -b .order
 
 ./autogen.sh
 
@@ -204,6 +214,23 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Tue Aug 9 2016 William Cohen <wcohen@redhat.com> - 0.9.9-20
+- Ensure that the perf events setup before ocount execs child.
+
+* Mon Aug 8 2016 William Cohen <wcohen@redhat.com> - 0.9.9-19
+- Allow operation /proc/sys/kernel/perf_event_paranoid == 2.
+
+* Wed Jul 6 2016 William Cohen <wcohen@redhat.com> - 0.9.9-18
+- Store profiling data with oparchive.
+
+* Thu May 12 2016 William Cohen <wcohen@redhat.com> - 0.9.9-17
+- Define some  Intel broadwell default unit masks by names
+- Add support for Harrisonville (Denverton SoC)
+- Add support for Skylake-SP server
+- Add support for Kabylake-U/Y
+- Add support for Kabylake-H/S
+- Make Nehalem, Westmere, and Haswell event names unique.
+
 * Tue Aug 25 2015 William Cohen <wcohen@redhat.com> - 0.9.9-16
 - Improved handling of remapped anonymous regions
 - Correct XML generation.
