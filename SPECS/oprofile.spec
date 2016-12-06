@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 20%{?dist}
+Release: 21%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -214,6 +214,9 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Wed Oct 19 2016 William Cohen <wcohen@redhat.com> - 0.9.9-21
+- Fix Intel Goldmont default event
+
 * Tue Aug 9 2016 William Cohen <wcohen@redhat.com> - 0.9.9-20
 - Ensure that the perf events setup before ocount execs child.
 
