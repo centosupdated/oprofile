@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 25%{?dist}
+Release: 25%{?dist}.1
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -42,6 +42,8 @@ Patch1010: oprofile-rhbz1385007.patch
 Patch1011: oprofile-rhbz1426426.patch
 Patch2000: oprofile-power9.patch
 Patch2001: oprofile-knl.patch
+Patch2002: oprofile-power9_recog.patch
+Patch2003: oprofile-trans_init.patch
 
 URL: http://oprofile.sf.net
 
@@ -136,6 +138,8 @@ agent library.
 %patch1011 -p1 -b .rhbz1426426
 %patch2000 -p1 -b .power9
 %patch2001 -p1 -b .knl
+%patch2002 -p1 -b .recog
+%patch2003 -p1 -b .init
 
 ./autogen.sh
 
@@ -222,6 +226,9 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
+* Tue Jun 19 2018 William Cohen <wcohen@redhat.com> - 0.9.9-25el7.1
+- rhbz1593131
+
 * Mon Sep 25 2017 William Cohen <wcohen@redhat.com> - 0.9.9-25
 - Add Intel Xeon Phi support. rhbz1465354
 
