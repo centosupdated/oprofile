@@ -1,7 +1,7 @@
 Summary: System wide profiler
 Name: oprofile
 Version: 0.9.9
-Release: 25%{?dist}.1
+Release: 27%{?dist}
 License: GPLv2+ and LGPLv2+
 Group: Development/System
 #
@@ -44,6 +44,7 @@ Patch2000: oprofile-power9.patch
 Patch2001: oprofile-knl.patch
 Patch2002: oprofile-power9_recog.patch
 Patch2003: oprofile-trans_init.patch
+Patch2004: oprofile-goldmontplus.patch
 
 URL: http://oprofile.sf.net
 
@@ -140,6 +141,7 @@ agent library.
 %patch2001 -p1 -b .knl
 %patch2002 -p1 -b .recog
 %patch2003 -p1 -b .init
+%patch2004 -p1 -b .goldmontplus
 
 ./autogen.sh
 
@@ -226,8 +228,12 @@ exit 0
 %{_sysconfdir}/ld.so.conf.d/*
 
 %changelog
-* Tue Jun 19 2018 William Cohen <wcohen@redhat.com> - 0.9.9-25el7.1
-- rhbz1593131
+* Fri Jul 20 2018 William Cohen <wcohen@redhat.com> - 0.9.9-27
+- Add Intel Goldmont Plus (Geminilake) support. rhbz1598061
+
+* Tue Jun 19 2018 William Cohen <wcohen@redhat.com> - 0.9.9-26
+- rhbz1569199
+- rhbz1561103
 
 * Mon Sep 25 2017 William Cohen <wcohen@redhat.com> - 0.9.9-25
 - Add Intel Xeon Phi support. rhbz1465354
